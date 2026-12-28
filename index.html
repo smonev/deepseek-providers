@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSeek V4.1 Flash 1214 — OpenRouter Providers</title>
+<meta name="description" content="Top 10 OpenRouter providers for DeepSeek V4.1 Flash 1214 across FP8, FP4, and Best Speed with Zero Data Retention (ZDR) filtering and $100 budget math.">
+<link rel="canonical" href="https://smonev.github.io/deepseek-providers/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smonev.github.io/deepseek-providers/">
+<meta property="og:title" content="DeepSeek V4.1 Flash 1214 — OpenRouter Providers">
+<meta property="og:description" content="Top 10 OpenRouter providers for DeepSeek V4.1 Flash 1214: FP8, FP4, Best Speed, and ZDR filtering.">
+<meta name="theme-color" content="#ffd21a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#faf9f5, #12120f);
+  --card: light-dark(#ffffff, #1a1a16);
+  --zone: light-dark(#f2f0e8, #24231e);
+  --ink: light-dark(#141411, #f4f2ea);
+  --soft: light-dark(#5c5b53, #a6a398);
+  --rule: light-dark(#e2dfd5, #32312a);
+  --sun: #ffd21a;
+  --sun-ink: #141411;
+  --ok: light-dark(#1f7a3e, #5fd07e);
+  --ok-bg: light-dark(#eaf7ee, #162b1d);
+  --info: light-dark(#0a6eb8, #58b8ff);
+  --info-bg: light-dark(#e9f4fd, #142535);
+  --warn: light-dark(#b45309, #f5b041);
+  --warn-bg: light-dark(#fef3e2, #2f2312);
+  --bad: light-dark(#c62828, #ff6b6b);
+  --bad-bg: light-dark(#fdecec, #311717);
+  --radius: 10px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 40px) clamp(14px, 3vw, 24px) 56px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 6px;
+}
+.eyebrow-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sun);
+  display: inline-block;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+}
+.meta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.meta a {
+  color: var(--info);
+  text-decoration: none;
+}
+.meta a:hover { text-decoration: underline; }
+
+.theme-btn {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font: 600 13px/1 var(--sans);
+  cursor: pointer;
+}
+.theme-btn:hover { background: var(--zone); }
+
+.controls {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  background: var(--zone);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--soft);
+  font: 700 13px/1 var(--sans);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.tab:hover { color: var(--ink); }
+.tab.active {
+  background: var(--sun);
+  color: var(--sun-ink);
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--soft);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font: 600 12.5px/1 var(--sans);
+  cursor: pointer;
+}
+.toggle-btn .led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+.toggle-btn.on {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.toggle-btn.on .led { background: var(--ok); }
+.toggle-btn.on-info {
+  border-color: var(--info);
+  background: var(--info-bg);
+  color: var(--info);
+}
+.toggle-btn.on-info .led { background: var(--info); }
+
+.inputs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.field label {
+  font-weight: 600;
+  color: var(--soft);
+  white-space: nowrap;
+}
+.budget-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+.budget-wrap input {
+  width: 66px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 14px/1.2 var(--mono);
+  outline: none;
+  text-align: right;
+}
+.cache-val {
+  font-family: var(--mono);
+  font-weight: 700;
+  min-width: 38px;
+}
+input[type="range"] {
+  accent-color: var(--info);
+  width: 130px;
+  cursor: pointer;
+}
+.mix-note {
+  color: var(--soft);
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 700px) {
+  .kpis { grid-template-columns: 1fr; }
+  .mix-note { margin-left: 0; }
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+.kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--soft);
+  margin-top: 4px;
+  font-family: var(--mono);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+}
+.card-sub {
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--soft);
+  background: var(--zone);
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--zone); }
+td.num, th.num {
+  text-align: right;
+  font-family: var(--mono);
+}
+.rank {
+  font-weight: 700;
+  color: var(--soft);
+  width: 34px;
+}
+.prov-name {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.slug-btn {
+  display: inline-block;
+  margin-top: 3px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 500 11.5px/1.2 var(--mono);
+  color: var(--soft);
+  cursor: pointer;
+}
+.slug-btn:hover { color: var(--info); text-decoration: underline; }
+.badges {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.badge {
+  font: 700 10px/1 var(--mono);
+  padding: 3px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--rule);
+  text-transform: uppercase;
+}
+.b-fp8 { color: var(--ok); background: var(--ok-bg); border-color: var(--ok); }
+.b-fp4 { color: var(--info); background: var(--info-bg); border-color: var(--info); }
+.b-unk { color: var(--soft); background: var(--zone); }
+.b-zdr { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.b-nozdr { color: var(--bad); background: var(--bad-bg); border-color: var(--bad); }
+.b-spot { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); }
+.b-peak { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+
+.price-cell { font-size: 12.5px; }
+.free-cache { color: var(--ok); font-weight: 700; }
+.speed-main { font-weight: 700; }
+.speed-sub { display: block; font-size: 11px; color: var(--soft); margin-top: 1px; }
+.tok-val { font-weight: 800; font-size: 13.5px; }
+.tok-top { color: var(--ok); }
+.bar-cell { width: 150px; min-width: 110px; }
+.bar-track {
+  height: 12px;
+  background: var(--zone);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.config-card {
+  padding: 16px;
+}
+.config-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.copy-btn {
+  border: 1px solid var(--rule);
+  background: var(--zone);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font: 700 12.5px/1 var(--sans);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--sun); color: var(--sun-ink); border-color: var(--sun); }
+pre {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font: 12.5px/1.45 var(--mono);
+  overflow-x: auto;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.note-box {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.note-box strong { color: var(--ink); }
+.empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--soft);
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>OpenRouter Weekly Snapshot</div>
+      <h1>DeepSeek V4.1 Flash 1214</h1>
+      <div class="meta" id="meta-line">Loading live provider snapshot…</div>
+    </div>
+    <button class="theme-btn" id="theme-btn" type="button">Theme: Auto</button>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <div class="controls-row">
+      <div class="tabs" role="tablist" aria-label="View mode">
+        <button class="tab active" data-mode="fp8" role="tab" aria-selected="true" type="button">FP8</button>
+        <button class="tab" data-mode="fp4" role="tab" aria-selected="false" type="button">FP4</button>
+        <button class="tab" data-mode="speed" role="tab" aria-selected="false" type="button">Best Speed</button>
+        <button class="tab" data-mode="all" role="tab" aria-selected="false" type="button">All</button>
+      </div>
+      <div class="toggles">
+        <button class="toggle-btn on" id="zdr-toggle" type="button" aria-pressed="true"><span class="led"></span>ZDR only</button>
+        <button class="toggle-btn" id="nospot-toggle" type="button" aria-pressed="false"><span class="led"></span>Exclude Spot</button>
+        <button class="toggle-btn" id="showall-toggle" type="button" aria-pressed="false"><span class="led"></span>Show all</button>
+      </div>
+    </div>
+    <div class="inputs-row">
+      <div class="field">
+        <label for="budget-input">Budget</label>
+        <span class="budget-wrap">$<input id="budget-input" type="number" min="1" max="10000" step="10" value="100"></span>
+      </div>
+      <div class="field">
+        <label for="cache-slider">Cache hit</label>
+        <input id="cache-slider" type="range" min="0" max="99" step="1" value="96">
+        <span class="cache-val" id="cache-val">96%</span>
+      </div>
+      <div class="mix-note" id="mix-note">Mix: 3.6% uncached in · 96.0% cache read · 0.4% output</div>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis">
+    <div class="kpi"><div class="kpi-label">#1 in view</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+    <div class="kpi"><div class="kpi-label">Fastest in view</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+    <div class="kpi"><div class="kpi-label">Matching endpoints</div><div class="kpi-val">—</div><div class="kpi-sub"></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title" id="table-title">Top 10 FP8 providers</h2>
+      <span class="card-sub" id="table-sub">Click any endpoint slug to copy it</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Provider &amp; Slug</th>
+            <th class="num">In / Cache / Out ($/1M)</th>
+            <th class="num">Speed (p50)</th>
+            <th class="num" id="tok-col-head">Tokens / $100</th>
+            <th class="bar-cell" id="bar-col-head">Volume</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="6" class="empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card config-card">
+    <div class="config-head">
+      <div>
+        <div class="card-title">OpenCode config (Top 3 in current view)</div>
+        <div class="card-sub">Exact slugs with fallbacks disabled so OpenRouter stays on your chosen endpoints</div>
+      </div>
+      <button class="copy-btn" id="copy-config" type="button">Copy JSON</button>
+    </div>
+    <pre id="config-pre"></pre>
+  </section>
+
+  <section class="notes">
+    <div class="note-box"><strong>FP8</strong> — 8-bit floating point precision. Best balance for coding agents (accurate edits and tool calls without 16-bit cost).</div>
+    <div class="note-box"><strong>FP4 / MXFP4</strong> — 4-bit precision. Smaller and often faster or cheaper, but more compressed; verify on real coding tasks first.</div>
+    <div class="note-box"><strong>ZDR</strong> — Zero Data Retention. Upstream provider does not store or train on prompts or responses.</div>
+    <div class="note-box"><strong>Spot</strong> — Spare GPU capacity. Cheapest option for evals/batch jobs, but can return 429/503 under load.</div>
+  </section>
+</div>
+
+<script>
+const state = {
+  data: null,
+  mode: 'fp8',
+  zdrOnly: true,
+  excludeSpot: false,
+  showAll: false,
+  budget: 100,
+  cachePct: 96,
+  outputPct: 0.43,
+};
+
+const themeCycle = ['auto', 'dark', 'light'];
+let themeIdx = 0;
+try {
+  const saved = localStorage.getItem('ds-theme');
+  if (saved && themeCycle.includes(saved)) themeIdx = themeCycle.indexOf(saved);
+} catch {}
+
+function applyTheme() {
+  const t = themeCycle[themeIdx];
+  const root = document.documentElement;
+  if (t === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', t);
+  document.getElementById('theme-btn').textContent = 'Theme: ' + t[0].toUpperCase() + t.slice(1);
+  try { localStorage.setItem('ds-theme', t); } catch {}
+}
+applyTheme();
+
+document.getElementById('theme-btn').addEventListener('click', () => {
+  themeIdx = (themeIdx + 1) % themeCycle.length;
+  applyTheme();
+});
+
+function costPerBillionTokens(ep) {
+  const outShare = state.outputPct / 100;
+  const cacheShare = Math.min(state.cachePct / 100, 1 - outShare);
+  const inShare = Math.max(0, 1 - cacheShare - outShare);
+
+  const p = ep.pricing_per_m;
+  const inRate = p.input || 0;
+  const outRate = p.output || 0;
+  const crRate = p.cache_read !== null && p.cache_read !== undefined
+    ? p.cache_read
+    : (ep.implicit_caching ? 0 : inRate);
+
+  // 1B tokens = 1000M tokens
+  const usdPerM = inShare * inRate + cacheShare * crRate + outShare * outRate;
+  return usdPerM * 1000;
+}
+
+function tokensForBudgetB(ep) {
+  const cpb = costPerBillionTokens(ep);
+  if (cpb <= 0) return 0;
+  return state.budget / cpb;
+}
+
+function fmtPrice(v) {
+  if (v === null || v === undefined) return '—';
+  if (v === 0) return '$0';
+  if (v < 0.01) return '$' + v.toFixed(4).replace(/0+$/, '');
+  const s3 = v.toFixed(3);
+  return '$' + (s3.endsWith('0') ? v.toFixed(2) : s3);
+}
+
+function fmtB(b) {
+  if (!Number.isFinite(b) || b <= 0) return '—';
+  if (b >= 100) return b.toFixed(0) + 'B';
+  if (b >= 10) return b.toFixed(1) + 'B';
+  return b.toFixed(2) + 'B';
+}
+
+function fmtDate(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+  } catch {
+    return iso;
+  }
+}
+
+function isFP4(q) {
+  return q === 'fp4' || q === 'mxfp4' || q === 'nvfp4' || q === 'int4';
+}
+
+function filteredEndpoints() {
+  if (!state.data) return [];
+  let eps = state.data.endpoints.slice();
+
+  if (state.zdrOnly) eps = eps.filter(e => e.zdr);
+  if (state.excludeSpot) eps = eps.filter(e => !e.spot);
+
+  if (state.mode === 'fp8') {
+    eps = eps.filter(e => e.quantization === 'fp8');
+    eps.sort((a, b) => tokensForBudgetB(b) - tokensForBudgetB(a));
+  } else if (state.mode === 'fp4') {
+    eps = eps.filter(e => isFP4(e.quantization));
+    eps.sort((a, b) => tokensForBudgetB(b) - tokensForBudgetB(a));
+  } else if (state.mode === 'speed') {
+    eps = eps.filter(e => e.p50_tps !== null && e.p50_tps !== undefined);
+    eps.sort((a, b) => (b.p50_tps || 0) - (a.p50_tps || 0));
+  } else {
+    eps.sort((a, b) => tokensForBudgetB(b) - tokensForBudgetB(a));
+  }
+  return eps;
+}
+
+function precisionBadge(q) {
+  if (q === 'fp8') return '<span class="badge b-fp8">FP8</span>';
+  if (isFP4(q)) return `<span class="badge b-fp4">${q.toUpperCase()}</span>`;
+  return '<span class="badge b-unk">?</span>';
+}
+
+function render() {
+  if (!state.data) return;
+
+  const outPct = state.outputPct;
+  const cachePct = Math.min(state.cachePct, 100 - outPct);
+  const inPct = Math.max(0, 100 - cachePct - outPct);
+  document.getElementById('cache-val').textContent = state.cachePct + '%';
+  document.getElementById('mix-note').textContent =
+    `Mix: ${inPct.toFixed(1)}% uncached in · ${cachePct.toFixed(1)}% cache read · ${outPct.toFixed(1)}% output`;
+
+  document.getElementById('tok-col-head').textContent = `Tokens / $${state.budget}`;
+  document.getElementById('bar-col-head').textContent = state.mode === 'speed' ? 'Relative speed' : 'Relative volume';
+
+  const allMatching = filteredEndpoints();
+  const shown = state.showAll ? allMatching : allMatching.slice(0, 10);
+
+  const modeLabels = {
+    fp8: 'FP8 providers (by tokens per budget)',
+    fp4: 'FP4 / MXFP4 providers (by tokens per budget)',
+    speed: 'Fastest providers (by median p50 tok/s)',
+    all: 'All providers (by tokens per budget)',
+  };
+  document.getElementById('table-title').textContent =
+    (state.showAll ? `All ${shown.length} ` : `Top ${shown.length} `) + modeLabels[state.mode];
+
+  // KPIs
+  const kpiEls = document.querySelectorAll('#kpis .kpi');
+  if (allMatching.length > 0) {
+    const top1 = allMatching[0];
+    const fastest = allMatching.reduce((best, cur) =>
+      (cur.p50_tps || -1) > (best.p50_tps || -1) ? cur : best, allMatching[0]);
+
+    kpiEls[0].querySelector('.kpi-label').textContent = state.mode === 'speed' ? '#1 Fastest' : `#1 Most tokens / $${state.budget}`;
+    kpiEls[0].querySelector('.kpi-val').textContent = state.mode === 'speed'
+      ? `${top1.provider} (${top1.p50_tps} tok/s)`
+      : `${top1.provider} (${fmtB(tokensForBudgetB(top1))})`;
+    kpiEls[0].querySelector('.kpi-sub').textContent = `${top1.slug} · ${top1.quantization.toUpperCase()}`;
+
+    kpiEls[1].querySelector('.kpi-label').textContent = state.mode === 'speed' ? 'Best value in Top 10' : 'Fastest in Top 10';
+    if (state.mode === 'speed') {
+      const topVal = shown.reduce((b, c) => tokensForBudgetB(c) > tokensForBudgetB(b) ? c : b, shown[0]);
+      kpiEls[1].querySelector('.kpi-val').textContent = `${topVal.provider} (${fmtB(tokensForBudgetB(topVal))})`;
+      kpiEls[1].querySelector('.kpi-sub').textContent = `${topVal.slug} · ${topVal.p50_tps} tok/s`;
+    } else {
+      const fastTop = shown.reduce((b, c) => (c.p50_tps || -1) > (b.p50_tps || -1) ? c : b, shown[0]);
+      kpiEls[1].querySelector('.kpi-val').textContent = fastTop.p50_tps
+        ? `${fastTop.provider} (${fastTop.p50_tps} tok/s)`
+        : '—';
+      kpiEls[1].querySelector('.kpi-sub').textContent = fastTop.p50_latency_ms
+        ? `${fastTop.slug} · ${fastTop.p50_latency_ms} ms latency`
+        : fastTop.slug;
+    }
+
+    kpiEls[2].querySelector('.kpi-label').textContent = 'Matching endpoints';
+    kpiEls[2].querySelector('.kpi-val').textContent = `${shown.length} of ${allMatching.length}`;
+    kpiEls[2].querySelector('.kpi-sub').textContent =
+      `${state.zdrOnly ? 'ZDR only' : 'ZDR + Non-ZDR'}${state.excludeSpot ? ' · No Spot' : ''}`;
+  } else {
+    kpiEls.forEach(k => {
+      k.querySelector('.kpi-val').textContent = '—';
+      k.querySelector('.kpi-sub').textContent = 'No matching endpoints';
+    });
+  }
+
+  // Table rows
+  const tbody = document.getElementById('tbody');
+  if (shown.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">No endpoints match these filters.</td></tr>';
+  } else {
+    const maxMetric = Math.max(...shown.map(e => state.mode === 'speed' ? (e.p50_tps || 0) : tokensForBudgetB(e)), 0.001);
+    tbody.innerHTML = shown.map((ep, idx) => {
+      const toks = tokensForBudgetB(ep);
+      const metric = state.mode === 'speed' ? (ep.p50_tps || 0) : toks;
+      const pct = Math.max(3, Math.round((metric / maxMetric) * 100));
+      const barColor = idx < 3 ? 'var(--ok)' : (idx < 7 ? 'var(--info)' : 'var(--soft)');
+
+      const cr = ep.pricing_per_m.cache_read;
+      const crHtml = cr === 0
+        ? '<span class="free-cache">$0</span>'
+        : fmtPrice(cr);
+
+      const speedHtml = ep.p50_tps !== null
+        ? `<span class="speed-main">${ep.p50_tps} tok/s</span><span class="speed-sub">${ep.p50_latency_ms !== null ? ep.p50_latency_ms + ' ms' : '—'}</span>`
+        : '<span class="speed-sub">No stats</span>';
+
+      const badges = [
+        precisionBadge(ep.quantization),
+        ep.zdr ? '<span class="badge b-zdr">ZDR</span>' : '<span class="badge b-nozdr">No ZDR</span>',
+        ep.spot ? '<span class="badge b-spot">Spot</span>' : '',
+        ep.has_peak_pricing ? '<span class="badge b-peak">2x Peak</span>' : '',
+      ].filter(Boolean).join('');
+
+      return `<tr>
+        <td class="num rank">${idx + 1}</td>
+        <td>
+          <div class="prov-name"><span>${escapeHtml(ep.provider)}</span><span class="badges">${badges}</span></div>
+          <button class="slug-btn" data-slug="${escapeHtml(ep.slug)}" title="Click to copy slug" type="button">${escapeHtml(ep.slug)}</button>
+        </td>
+        <td class="num price-cell">${fmtPrice(ep.pricing_per_m.input)} / ${crHtml} / ${fmtPrice(ep.pricing_per_m.output)}</td>
+        <td class="num">${speedHtml}</td>
+        <td class="num"><span class="tok-val ${idx < 3 && state.mode !== 'speed' ? 'tok-top' : ''}">${fmtB(toks)}</span></td>
+        <td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor};"></div></div></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // OpenCode config for Top 3
+  const top3 = shown.slice(0, 3).map(e => e.slug);
+  const cfg = {
+    "$schema": "https://opencode.ai/config.json",
+    "providers": {
+      "openrouter": {
+        "models": {
+          "deepseek/deepseek-v4.1-flash-1214": {
+            "body": {
+              "provider": {
+                "order": top3,
+                "only": top3,
+                "allow_fallbacks": false
+              }
+            }
+          }
+        }
+      }
+    }
+  };
+  document.getElementById('config-pre').textContent = JSON.stringify(cfg, null, 2);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Event listeners
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.mode = btn.dataset.mode;
+    document.querySelectorAll('.tab').forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    render();
+  });
+});
+
+document.getElementById('zdr-toggle').addEventListener('click', function () {
+  state.zdrOnly = !state.zdrOnly;
+  this.classList.toggle('on', state.zdrOnly);
+  this.setAttribute('aria-pressed', state.zdrOnly ? 'true' : 'false');
+  render();
+});
+
+document.getElementById('nospot-toggle').addEventListener('click', function () {
+  state.excludeSpot = !state.excludeSpot;
+  this.classList.toggle('on-info', state.excludeSpot);
+  this.setAttribute('aria-pressed', state.excludeSpot ? 'true' : 'false');
+  render();
+});
+
+document.getElementById('showall-toggle').addEventListener('click', function () {
+  state.showAll = !state.showAll;
+  this.classList.toggle('on-info', state.showAll);
+  this.setAttribute('aria-pressed', state.showAll ? 'true' : 'false');
+  render();
+});
+
+document.getElementById('budget-input').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v) && v > 0) {
+    state.budget = v;
+    render();
+  }
+});
+
+document.getElementById('cache-slider').addEventListener('input', e => {
+  state.cachePct = parseInt(e.target.value, 10) || 0;
+  render();
+});
+
+document.getElementById('tbody').addEventListener('click', e => {
+  const btn = e.target.closest('.slug-btn');
+  if (!btn) return;
+  const slug = btn.dataset.slug;
+  navigator.clipboard?.writeText(slug);
+  const prev = btn.textContent;
+  btn.textContent = 'Copied: ' + slug;
+  setTimeout(() => { btn.textContent = prev; }, 1200);
+});
+
+document.getElementById('copy-config').addEventListener('click', function () {
+  const text = document.getElementById('config-pre').textContent;
+  navigator.clipboard?.writeText(text);
+  this.textContent = 'Copied!';
+  setTimeout(() => { this.textContent = 'Copy JSON'; }, 1200);
+});
+
+fetch('./data.json', { cache: 'no-store' })
+  .then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(data => {
+    state.data = data;
+    document.getElementById('meta-line').innerHTML =
+      `<span>Updated ${escapeHtml(fmtDate(data.updated_at))}</span>` +
+      `<span>${data.total_endpoints} endpoints (${data.zdr_endpoints} ZDR)</span>` +
+      `<a href="${escapeHtml(data.source)}" target="_blank" rel="noopener">OpenRouter source ↗</a>`;
+    render();
+  })
+  .catch(err => {
+    document.getElementById('meta-line').textContent = 'Failed to load data.json: ' + err.message;
+    document.getElementById('tbody').innerHTML =
+      '<tr><td colspan="6" class="empty">Could not load data.json.</td></tr>';
+  });
+</script>
+</body>
+</html>
