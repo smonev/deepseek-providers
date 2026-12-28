@@ -116,6 +116,27 @@ def main() -> None:
             }
         )
 
+    # Load subscription plans and refresh OpenCode Go allowances live when available
+    subs_path = Path(__file__).resolve().parent / "subscriptions.json"
+    subscriptions = (
+        json.loads(subs_path.read_text(encoding="utf-8")) if subs_path.exists() else []
+    )
+    try:
+        go_models = fetch_json("https://opencode.ai/inference/go/v1/models").get(
+            "data", []
+        )
+        ds_go = next(
+            (m for m in go_models if m.get("id") == "deepseek-v4.1-flash"), None
+        )
+        if ds_go:
+            monthly = (ds_go.get("go") or {}).get("monthly_usage") or {}
+            for sub in subscriptions:
+                tier = sub.get("opencode_go_tier")
+                if tier and tier in monthly:
+                    sub["allowance_usd"] = monthly[tier]
+    except Exception:
+        pass
+
     payload = {
         "model_id": MODEL_ID,
         "model_name": endpoints_data.get("name") or "DeepSeek V4.1 Flash 1214",
@@ -129,9 +150,16 @@ def main() -> None:
             "cache_read_pct": 96,
             "output_pct": 0.43,
         },
+        "deepseek_list_pricing_per_m": {
+            "input": 0.15,
+            "cache_read": 0.003,
+            "output": 0.60,
+            "peak_24x7_factor": round((133 + 35 * 2) / 168, 4),
+        },
         "total_endpoints": len(endpoints),
         "zdr_endpoints": sum(1 for e in endpoints if e["zdr"]),
         "endpoints": endpoints,
+        "subscriptions": subscriptions,
     }
 
     out_path = Path(__file__).resolve().parent / "data.json"

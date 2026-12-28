@@ -466,6 +466,7 @@ pre {
         <button class="tab active" data-mode="fp8" role="tab" aria-selected="true" type="button">FP8</button>
         <button class="tab" data-mode="fp4" role="tab" aria-selected="false" type="button">FP4</button>
         <button class="tab" data-mode="speed" role="tab" aria-selected="false" type="button">Best Speed</button>
+        <button class="tab" data-mode="subs" role="tab" aria-selected="false" type="button">Subscriptions</button>
         <button class="tab" data-mode="all" role="tab" aria-selected="false" type="button">All</button>
       </div>
       <div class="toggles">
@@ -501,7 +502,7 @@ pre {
     </div>
     <div class="table-wrap">
       <table>
-        <thead>
+        <thead id="thead">
           <tr>
             <th class="num">#</th>
             <th>Provider &amp; Slug</th>
@@ -518,7 +519,7 @@ pre {
     </div>
   </section>
 
-  <section class="card config-card">
+  <section class="card config-card" id="config-section">
     <div class="config-head">
       <div>
         <div class="card-title">OpenCode config (Top 3 in current view)</div>
@@ -622,6 +623,115 @@ function isFP4(q) {
   return q === 'fp4' || q === 'mxfp4' || q === 'nvfp4' || q === 'int4';
 }
 
+function listCostPerBillionTokens(peakSurge) {
+  const lp = (state.data && state.data.deepseek_list_pricing_per_m) || {
+    input: 0.15, cache_read: 0.003, output: 0.60, peak_24x7_factor: 1.2083
+  };
+  const outShare = state.outputPct / 100;
+  const cacheShare = Math.min(state.cachePct / 100, 1 - outShare);
+  const inShare = Math.max(0, 1 - cacheShare - outShare);
+  const usdPerM = inShare * lp.input + cacheShare * lp.cache_read + outShare * lp.output;
+  return usdPerM * 1000 * (peakSurge ? (lp.peak_24x7_factor || 1.2083) : 1);
+}
+
+function subTokensB(sub, useOffPeak) {
+  const cpb = listCostPerBillionTokens(useOffPeak ? false : sub.peak_surge);
+  return cpb > 0 ? sub.allowance_usd / cpb : 0;
+}
+
+function subZdrBadge(sub) {
+  if (sub.zdr === 'default') return `<span class="badge b-zdr">${escapeHtml(sub.zdr_label)}</span>`;
+  if (sub.zdr === 'unclear') return `<span class="badge b-nozdr">${escapeHtml(sub.zdr_label)}</span>`;
+  return `<span class="badge b-spot">${escapeHtml(sub.zdr_label)}</span>`;
+}
+
+function fmtUsd(v) {
+  return Number.isInteger(v) ? '$' + v : '$' + v.toFixed(2);
+}
+
+function renderSubscriptions() {
+  let subs = (state.data.subscriptions || []).slice();
+  if (state.zdrOnly) subs = subs.filter(s => s.zdr !== 'unclear');
+  // Sort by tokens per dollar (best value first), then total tokens
+  subs.sort((a, b) => (subTokensB(b) / b.price_usd) - (subTokensB(a) / a.price_usd));
+
+  document.getElementById('table-title').textContent = `Monthly subscriptions (${subs.length} plans — none guarantee FP8)`;
+  document.getElementById('table-sub').textContent = 'Metered against DeepSeek list pricing ($0.15 / $0.003 / $0.60 per 1M); updates with Cache hit slider';
+
+  document.getElementById('thead').innerHTML = `<tr>
+    <th class="num">#</th>
+    <th>Plan &amp; Precision / ZDR</th>
+    <th class="num">Price</th>
+    <th class="num">List Allowance</th>
+    <th class="num">Tokens Included</th>
+    <th>Limits &amp; Caveats</th>
+  </tr>`;
+
+  const kpiEls = document.querySelectorAll('#kpis .kpi');
+  if (subs.length > 0) {
+    const defaultZdr = subs.filter(s => s.zdr === 'default');
+    const bestClean = defaultZdr.length ? defaultZdr[defaultZdr.length - 1] : subs[0];
+    const highestVol = subs.reduce((b, c) => subTokensB(c) > subTokensB(b) ? c : b, subs[0]);
+    const fp8Top = state.data.endpoints.filter(e => e.zdr && e.quantization === 'fp8')
+      .sort((a, b) => tokensForBudgetB(b) - tokensForBudgetB(a))[0];
+
+    kpiEls[0].querySelector('.kpi-label').textContent = 'Cleanest ZDR subscription';
+    kpiEls[0].querySelector('.kpi-val').textContent = `${bestClean.name} ($${bestClean.price_usd}/mo)`;
+    kpiEls[0].querySelector('.kpi-sub').textContent = `~${fmtB(subTokensB(bestClean))} · ${bestClean.zdr_label} · ${bestClean.precision.toUpperCase()}`;
+
+    kpiEls[1].querySelector('.kpi-label').textContent = 'Highest single-plan volume';
+    kpiEls[1].querySelector('.kpi-val').textContent = `${highestVol.name} (~${fmtB(subTokensB(highestVol))})`;
+    kpiEls[1].querySelector('.kpi-sub').textContent = `${fmtUsd(highestVol.price_usd)}/mo · ${highestVol.zdr_label}`;
+
+    kpiEls[2].querySelector('.kpi-label').textContent = `Combo for $${state.budget}/mo`;
+    if (fp8Top && state.budget > bestClean.price_usd) {
+      const rem = state.budget - bestClean.price_usd;
+      const remToks = rem / costPerBillionTokens(fp8Top);
+      kpiEls[2].querySelector('.kpi-val').textContent = `~${fmtB(subTokensB(bestClean) + remToks)} total`;
+      kpiEls[2].querySelector('.kpi-sub').textContent = `$${bestClean.price_usd} ${bestClean.name} + $${rem} ${fp8Top.slug}`;
+    } else {
+      kpiEls[2].querySelector('.kpi-val').textContent = `${subs.length} plans`;
+      kpiEls[2].querySelector('.kpi-sub').textContent = state.zdrOnly ? 'Hiding unclear ZDR plans' : 'Showing all plans';
+    }
+  }
+
+  const tbody = document.getElementById('tbody');
+  if (subs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">No subscription plans match these filters.</td></tr>';
+  } else {
+    tbody.innerHTML = subs.map((s, idx) => {
+      const toks = subTokensB(s, false);
+      const offToks = subTokensB(s, true);
+      const mult = (s.allowance_usd / s.price_usd).toFixed(s.allowance_usd % s.price_usd === 0 ? 0 : 1);
+      const tokHtml = s.peak_surge
+        ? `<span class="tok-val">${fmtB(toks)}</span><span class="speed-sub">${fmtB(offToks)} off-peak</span>`
+        : `<span class="tok-val ${s.zdr === 'default' ? 'tok-top' : ''}">${fmtB(toks)}</span><span class="speed-sub">${fmtB(toks / s.price_usd)}/$</span>`;
+      const badges = [
+        precisionBadge(s.precision),
+        subZdrBadge(s),
+        s.peak_surge ? '<span class="badge b-peak">2x Peak</span>' : '',
+      ].filter(Boolean).join('');
+
+      return `<tr>
+        <td class="num rank">${idx + 1}</td>
+        <td>
+          <div class="prov-name">
+            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${escapeHtml(s.name)} ↗</a>
+            <span class="badges">${badges}</span>
+          </div>
+          <span class="speed-sub">${escapeHtml(s.provider)}</span>
+        </td>
+        <td class="num"><strong>${fmtUsd(s.price_usd)}</strong>/mo</td>
+        <td class="num">$${s.allowance_usd} <span class="speed-sub">${mult}x list</span></td>
+        <td class="num">${tokHtml}</td>
+        <td>${escapeHtml(s.rolling_caps)}<span class="speed-sub">${escapeHtml(s.note)}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('config-section').style.display = 'none';
+}
+
 function filteredEndpoints() {
   if (!state.data) return [];
   let eps = state.data.endpoints.slice();
@@ -660,8 +770,21 @@ function render() {
   document.getElementById('mix-note').textContent =
     `Mix: ${inPct.toFixed(1)}% uncached in · ${cachePct.toFixed(1)}% cache read · ${outPct.toFixed(1)}% output`;
 
-  document.getElementById('tok-col-head').textContent = `Tokens / $${state.budget}`;
-  document.getElementById('bar-col-head').textContent = state.mode === 'speed' ? 'Relative speed' : 'Relative volume';
+  if (state.mode === 'subs') {
+    renderSubscriptions();
+    return;
+  }
+
+  document.getElementById('config-section').style.display = '';
+  document.getElementById('table-sub').textContent = 'Click any endpoint slug to copy it';
+  document.getElementById('thead').innerHTML = `<tr>
+    <th class="num">#</th>
+    <th>Provider &amp; Slug</th>
+    <th class="num">In / Cache / Out ($/1M)</th>
+    <th class="num">Speed (p50)</th>
+    <th class="num">Tokens / $${state.budget}</th>
+    <th class="bar-cell">${state.mode === 'speed' ? 'Relative speed' : 'Relative volume'}</th>
+  </tr>`;
 
   const allMatching = filteredEndpoints();
   const shown = state.showAll ? allMatching : allMatching.slice(0, 10);

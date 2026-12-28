@@ -6,7 +6,7 @@ Live snapshot of OpenRouter providers for **DeepSeek V4.1 Flash 1214**, ranked b
 
 ## Features
 
-- **FP8 / FP4 / Best Speed / All** view toggles (Top 10 per view)
+- **FP8 / FP4 / Best Speed / Subscriptions / All** view toggles (Top 10 per pay-as-you-go view)
 - **ZDR (Zero Data Retention)** filter (on by default) and **Exclude Spot** toggle
 - Editable budget (`$100` default) and cache-hit percentage (`96%` default)
 - One-click **OpenCode config** snippet for the top 3 providers in the current view
