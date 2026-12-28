@@ -5,12 +5,12 @@
     "url": "https://vercel.com/docs/ai-gateway/token-pass",
     "price_usd": 5,
     "allowance_usd": 50,
-    "precision": "mxfp4",
+    "precision": "unknown",
     "zdr": "default",
     "zdr_label": "Default ZDR",
     "peak_surge": false,
     "rolling_caps": "20% per 5h · no 2x peak",
-    "note": "US Wafer · flat off-peak 24/7"
+    "note": "US Wafer (precision unspecified) · use Token Pass-scoped key for strict ZDR"
   },
   {
     "name": "Vercel Token Pass Plus",
@@ -18,29 +18,30 @@
     "url": "https://vercel.com/docs/ai-gateway/token-pass",
     "price_usd": 20,
     "allowance_usd": 100,
-    "precision": "mxfp4",
+    "precision": "unknown",
     "zdr": "default",
     "zdr_label": "Default ZDR",
     "peak_surge": false,
     "rolling_caps": "No 5h cap · no 2x peak",
-    "note": "US Wafer · flat off-peak 24/7"
+    "note": "US Wafer (precision unspecified) · use Token Pass-scoped key for strict ZDR"
   },
   {
     "name": "Command Code GOAT",
     "provider": "Command Code",
     "url": "https://commandcode.ai/pricing",
     "price_usd": 10,
+    "price_note": "+ fee",
     "allowance_usd": 100,
     "precision": "unknown",
     "zdr": "opt-in",
     "zdr_label": "Opt-in ZDR",
-    "peak_surge": false,
-    "rolling_caps": "$100 model cap · external API",
-    "note": "Smaller proxy · opt-in ZDR"
+    "peak_surge": true,
+    "rolling_caps": "$20 / 5h · $50 / 7d · 2x peak",
+    "note": "Some ZDR routes draw from $20 base allowance, not boosted $100"
   },
   {
     "name": "OpenCode Go",
-    "provider": "OpenCode (DeepSeek direct)",
+    "provider": "OpenCode",
     "url": "https://opencode.ai/docs/go",
     "opencode_go_tier": "go",
     "price_usd": 10,
@@ -49,12 +50,12 @@
     "zdr": "caveat",
     "zdr_label": "ZDR* (monthly)",
     "peak_surge": true,
-    "rolling_caps": "20% / 5h · 50% / 7d · 2x peak",
-    "note": "Requires Global/China region · monthly ZDR renewal"
+    "rolling_caps": "$20 / 5h · $50 / wk (Mon UTC) · 2x peak",
+    "note": "Requires Global region · monthly ZDR renewal"
   },
   {
     "name": "OpenCode Go Plus",
-    "provider": "OpenCode (DeepSeek direct)",
+    "provider": "OpenCode",
     "url": "https://opencode.ai/docs/go",
     "opencode_go_tier": "go-plus",
     "price_usd": 40,
@@ -63,21 +64,21 @@
     "zdr": "caveat",
     "zdr_label": "ZDR* (monthly)",
     "peak_surge": true,
-    "rolling_caps": "20% / 5h · 50% / 7d · 2x peak",
-    "note": "Requires Global/China region · monthly ZDR renewal"
+    "rolling_caps": "$40 / 5h · $100 / wk (Mon UTC) · 2x peak",
+    "note": "Requires Global region · monthly ZDR renewal"
   },
   {
     "name": "OpenKodo Lite",
     "provider": "OpenKodo",
     "url": "https://openkodo.ai/pricing",
-    "price_usd": 4.99,
+    "price_usd": 4.9,
     "allowance_usd": 40,
     "precision": "unknown",
     "zdr": "claimed",
-    "zdr_label": "Claims ZDR",
-    "peak_surge": false,
-    "rolling_caps": "10% / 5h · 25% / 7d · 3 conc.",
-    "note": "Smaller proxy · tight rolling caps"
+    "zdr_label": "0-day ZDR",
+    "peak_surge": true,
+    "rolling_caps": "$4 / 5h · $10 / 7d · 3 conc. · 2x peak",
+    "note": "Documented 0-day retention · tight rolling caps"
   },
   {
     "name": "OpenKodo Pro",
@@ -87,35 +88,35 @@
     "allowance_usd": 200,
     "precision": "unknown",
     "zdr": "claimed",
-    "zdr_label": "Claims ZDR",
-    "peak_surge": false,
-    "rolling_caps": "10% / 5h · 25% / 7d · 12 conc.",
-    "note": "Smaller proxy · tight rolling caps"
+    "zdr_label": "0-day ZDR",
+    "peak_surge": true,
+    "rolling_caps": "$20 / 5h · $50 / 7d · 12 conc. · 2x peak",
+    "note": "Documented 0-day retention · tight rolling caps"
   },
   {
     "name": "OpenDesign Go",
     "provider": "OpenDesign",
     "url": "https://open-design.ai/pricing",
     "price_usd": 10,
-    "allowance_usd": 220,
+    "allowance_usd": 140,
     "precision": "unknown",
     "zdr": "unclear",
     "zdr_label": "ZDR unclear",
     "peak_surge": false,
-    "rolling_caps": "5h + weekly caps · promo rate",
-    "note": "Upstream ZDR/host not specified"
+    "rolling_caps": "$18 / 5h · $55 / 7d (shared)",
+    "note": "1214 allowance (Eco is $220) · upstream ZDR unverified"
   },
   {
     "name": "OpenDesign Go Plus",
     "provider": "OpenDesign",
     "url": "https://open-design.ai/pricing",
     "price_usd": 20,
-    "allowance_usd": 290,
+    "allowance_usd": 190,
     "precision": "unknown",
     "zdr": "unclear",
     "zdr_label": "ZDR unclear",
     "peak_surge": false,
-    "rolling_caps": "5h + weekly caps · promo rate",
-    "note": "Upstream ZDR/host not specified"
+    "rolling_caps": "No 5h cap · $74 / 7d (+$20 overflow)",
+    "note": "1214 allowance (Eco is $290) · upstream ZDR unverified"
   }
 ]

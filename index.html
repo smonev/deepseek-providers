@@ -481,7 +481,7 @@ pre {
         <span class="budget-wrap">$<input id="budget-input" type="number" min="1" max="10000" step="10" value="100"></span>
       </div>
       <div class="field">
-        <label for="cache-slider">Cache hit</label>
+        <label for="cache-slider">Cached share</label>
         <input id="cache-slider" type="range" min="0" max="99" step="1" value="96">
         <span class="cache-val" id="cache-val">96%</span>
       </div>
@@ -523,7 +523,7 @@ pre {
     <div class="config-head">
       <div>
         <div class="card-title">OpenCode config (Top 3 in current view)</div>
-        <div class="card-sub">Exact slugs with fallbacks disabled so OpenRouter stays on your chosen endpoints</div>
+        <div class="card-sub" id="config-sub">Exact slugs with fallbacks disabled; base slugs like doubleword/fp8 also match regional sub-variants (/us, /eu)</div>
       </div>
       <button class="copy-btn" id="copy-config" type="button">Copy JSON</button>
     </div>
@@ -531,10 +531,10 @@ pre {
   </section>
 
   <section class="notes">
-    <div class="note-box"><strong>FP8</strong> — 8-bit floating point precision. Best balance for coding agents (accurate edits and tool calls without 16-bit cost).</div>
+    <div class="note-box"><strong>FP8</strong> — 8-bit floating point precision. Standard un-compressed baseline for coding agents without 16-bit cost.</div>
     <div class="note-box"><strong>FP4 / MXFP4</strong> — 4-bit precision. Smaller and often faster or cheaper, but more compressed; verify on real coding tasks first.</div>
-    <div class="note-box"><strong>ZDR</strong> — Zero Data Retention. Upstream provider does not store or train on prompts or responses.</div>
-    <div class="note-box"><strong>Spot</strong> — Spare GPU capacity. Cheapest option for evals/batch jobs, but can return 429/503 under load.</div>
+    <div class="note-box"><strong>ZDR</strong> — Zero Data Retention. Upstream provider does not store or train on prompts/outputs (temporary in-memory prompt caching may still apply).</div>
+    <div class="note-box"><strong>Spot</strong> — Spare GPU capacity. Typically cheapest at high cache-hit workloads (great for evals/batch), but can return 429/503 under load.</div>
   </section>
 </div>
 
@@ -572,7 +572,7 @@ document.getElementById('theme-btn').addEventListener('click', () => {
   applyTheme();
 });
 
-function costPerBillionTokens(ep) {
+function costPerBillionTokens(ep, ignorePeak) {
   const outShare = state.outputPct / 100;
   const cacheShare = Math.min(state.cachePct / 100, 1 - outShare);
   const inShare = Math.max(0, 1 - cacheShare - outShare);
@@ -584,13 +584,17 @@ function costPerBillionTokens(ep) {
     ? p.cache_read
     : (ep.implicit_caching ? 0 : inRate);
 
+  const peakFactor = (!ignorePeak && ep.has_peak_pricing)
+    ? ((state.data && state.data.deepseek_list_pricing_per_m && state.data.deepseek_list_pricing_per_m.peak_24x7_factor) || 1.2083)
+    : 1;
+
   // 1B tokens = 1000M tokens
-  const usdPerM = inShare * inRate + cacheShare * crRate + outShare * outRate;
+  const usdPerM = (inShare * inRate + cacheShare * crRate + outShare * outRate) * peakFactor;
   return usdPerM * 1000;
 }
 
-function tokensForBudgetB(ep) {
-  const cpb = costPerBillionTokens(ep);
+function tokensForBudgetB(ep, ignorePeak) {
+  const cpb = costPerBillionTokens(ep, ignorePeak);
   if (cpb <= 0) return 0;
   return state.budget / cpb;
 }
@@ -598,13 +602,16 @@ function tokensForBudgetB(ep) {
 function fmtPrice(v) {
   if (v === null || v === undefined) return '—';
   if (v === 0) return '$0';
-  if (v < 0.01) return '$' + v.toFixed(4).replace(/0+$/, '');
-  const s3 = v.toFixed(3);
-  return '$' + (s3.endsWith('0') ? v.toFixed(2) : s3);
+  if (v < 0.01) return '$' + Number(v.toPrecision(4)).toString();
+  const s = v.toFixed(4).replace(/0+$/, '');
+  const parts = s.split('.');
+  if (!parts[1] || parts[1].length < 2) return '$' + v.toFixed(2);
+  return '$' + s;
 }
 
 function fmtB(b) {
   if (!Number.isFinite(b) || b <= 0) return '—';
+  if (b < 0.1) return Math.round(b * 1000) + 'M';
   if (b >= 100) return b.toFixed(0) + 'B';
   if (b >= 10) return b.toFixed(1) + 'B';
   return b.toFixed(2) + 'B';
@@ -646,7 +653,8 @@ function subZdrBadge(sub) {
 }
 
 function fmtUsd(v) {
-  return Number.isInteger(v) ? '$' + v : '$' + v.toFixed(2);
+  const r = Math.round(v * 100) / 100;
+  return Number.isInteger(r) ? '$' + r : '$' + r.toFixed(2);
 }
 
 function renderSubscriptions() {
@@ -656,7 +664,7 @@ function renderSubscriptions() {
   subs.sort((a, b) => (subTokensB(b) / b.price_usd) - (subTokensB(a) / a.price_usd));
 
   document.getElementById('table-title').textContent = `Monthly subscriptions (${subs.length} plans — none guarantee FP8)`;
-  document.getElementById('table-sub').textContent = 'Metered against DeepSeek list pricing ($0.15 / $0.003 / $0.60 per 1M); updates with Cache hit slider';
+  document.getElementById('table-sub').textContent = 'Metered against DeepSeek list pricing ($0.15 / $0.003 / $0.60 per 1M); updates with Cached share slider';
 
   document.getElementById('thead').innerHTML = `<tr>
     <th class="num">#</th>
@@ -669,29 +677,34 @@ function renderSubscriptions() {
 
   const kpiEls = document.querySelectorAll('#kpis .kpi');
   if (subs.length > 0) {
-    const defaultZdr = subs.filter(s => s.zdr === 'default');
-    const bestClean = defaultZdr.length ? defaultZdr[defaultZdr.length - 1] : subs[0];
+    const defaultZdr = subs.filter(s => s.zdr === 'default').sort((a, b) => a.price_usd - b.price_usd);
+    const chosen = defaultZdr.length
+      ? (defaultZdr.filter(s => s.price_usd <= state.budget).pop() || defaultZdr[0])
+      : subs[0];
     const highestVol = subs.reduce((b, c) => subTokensB(c) > subTokensB(b) ? c : b, subs[0]);
     const fp8Top = state.data.endpoints.filter(e => e.zdr && e.quantization === 'fp8')
       .sort((a, b) => tokensForBudgetB(b) - tokensForBudgetB(a))[0];
 
-    kpiEls[0].querySelector('.kpi-label').textContent = 'Cleanest ZDR subscription';
-    kpiEls[0].querySelector('.kpi-val').textContent = `${bestClean.name} ($${bestClean.price_usd}/mo)`;
-    kpiEls[0].querySelector('.kpi-sub').textContent = `~${fmtB(subTokensB(bestClean))} · ${bestClean.zdr_label} · ${bestClean.precision.toUpperCase()}`;
+    kpiEls[0].querySelector('.kpi-label').textContent = 'Default-ZDR subscription';
+    kpiEls[0].querySelector('.kpi-val').textContent = `${chosen.name} (${fmtUsd(chosen.price_usd)}/mo)`;
+    kpiEls[0].querySelector('.kpi-sub').textContent = `~${fmtB(subTokensB(chosen))} · ${chosen.zdr_label} · ${chosen.rolling_caps}`;
 
-    kpiEls[1].querySelector('.kpi-label').textContent = 'Highest single-plan volume';
+    kpiEls[1].querySelector('.kpi-label').textContent = 'Highest 24/7 single-plan volume';
     kpiEls[1].querySelector('.kpi-val').textContent = `${highestVol.name} (~${fmtB(subTokensB(highestVol))})`;
     kpiEls[1].querySelector('.kpi-sub').textContent = `${fmtUsd(highestVol.price_usd)}/mo · ${highestVol.zdr_label}`;
 
-    kpiEls[2].querySelector('.kpi-label').textContent = `Combo for $${state.budget}/mo`;
-    if (fp8Top && state.budget > bestClean.price_usd) {
-      const rem = state.budget - bestClean.price_usd;
+    kpiEls[2].querySelector('.kpi-label').textContent = `Combo for ${fmtUsd(state.budget)}/mo`;
+    const rem = Math.round((state.budget - chosen.price_usd) * 100) / 100;
+    if (fp8Top && rem > 0) {
       const remToks = rem / costPerBillionTokens(fp8Top);
-      kpiEls[2].querySelector('.kpi-val').textContent = `~${fmtB(subTokensB(bestClean) + remToks)} total`;
-      kpiEls[2].querySelector('.kpi-sub').textContent = `$${bestClean.price_usd} ${bestClean.name} + $${rem} ${fp8Top.slug}`;
+      kpiEls[2].querySelector('.kpi-val').textContent = `~${fmtB(subTokensB(chosen) + remToks)} total`;
+      kpiEls[2].querySelector('.kpi-sub').textContent = `${fmtUsd(chosen.price_usd)} ${chosen.name} + ${fmtUsd(rem)} ${fp8Top.slug}`;
+    } else if (rem === 0) {
+      kpiEls[2].querySelector('.kpi-val').textContent = `~${fmtB(subTokensB(chosen))} total`;
+      kpiEls[2].querySelector('.kpi-sub').textContent = `${fmtUsd(chosen.price_usd)} ${chosen.name} alone`;
     } else {
       kpiEls[2].querySelector('.kpi-val').textContent = `${subs.length} plans`;
-      kpiEls[2].querySelector('.kpi-sub').textContent = state.zdrOnly ? 'Hiding unclear ZDR plans' : 'Showing all plans';
+      kpiEls[2].querySelector('.kpi-sub').textContent = `Budget below ${fmtUsd(chosen.price_usd)}/mo plan`;
     }
   }
 
@@ -712,6 +725,7 @@ function renderSubscriptions() {
         s.peak_surge ? '<span class="badge b-peak">2x Peak</span>' : '',
       ].filter(Boolean).join('');
 
+      const priceNote = s.price_note ? `<span class="speed-sub">${escapeHtml(s.price_note)}</span>` : '';
       return `<tr>
         <td class="num rank">${idx + 1}</td>
         <td>
@@ -721,7 +735,7 @@ function renderSubscriptions() {
           </div>
           <span class="speed-sub">${escapeHtml(s.provider)}</span>
         </td>
-        <td class="num"><strong>${fmtUsd(s.price_usd)}</strong>/mo</td>
+        <td class="num"><strong>${fmtUsd(s.price_usd)}</strong>/mo${priceNote}</td>
         <td class="num">$${s.allowance_usd} <span class="speed-sub">${mult}x list</span></td>
         <td class="num">${tokHtml}</td>
         <td>${escapeHtml(s.rolling_caps)}<span class="speed-sub">${escapeHtml(s.note)}</span></td>
@@ -811,7 +825,8 @@ function render() {
       : `${top1.provider} (${fmtB(tokensForBudgetB(top1))})`;
     kpiEls[0].querySelector('.kpi-sub').textContent = `${top1.slug} · ${top1.quantization.toUpperCase()}`;
 
-    kpiEls[1].querySelector('.kpi-label').textContent = state.mode === 'speed' ? 'Best value in Top 10' : 'Fastest in Top 10';
+    const scopeLabel = state.showAll ? 'in view' : 'in Top 10';
+    kpiEls[1].querySelector('.kpi-label').textContent = state.mode === 'speed' ? `Best value ${scopeLabel}` : `Fastest ${scopeLabel}`;
     if (state.mode === 'speed') {
       const topVal = shown.reduce((b, c) => tokensForBudgetB(c) > tokensForBudgetB(b) ? c : b, shown[0]);
       kpiEls[1].querySelector('.kpi-val').textContent = `${topVal.provider} (${fmtB(tokensForBudgetB(topVal))})`;
@@ -865,6 +880,10 @@ function render() {
         ep.has_peak_pricing ? '<span class="badge b-peak">2x Peak</span>' : '',
       ].filter(Boolean).join('');
 
+      const tokCellHtml = ep.has_peak_pricing
+        ? `<span class="tok-val ${idx < 3 && state.mode !== 'speed' ? 'tok-top' : ''}">${fmtB(toks)}</span><span class="speed-sub">${fmtB(tokensForBudgetB(ep, true))} off-peak</span>`
+        : `<span class="tok-val ${idx < 3 && state.mode !== 'speed' ? 'tok-top' : ''}">${fmtB(toks)}</span>`;
+
       return `<tr>
         <td class="num rank">${idx + 1}</td>
         <td>
@@ -873,7 +892,7 @@ function render() {
         </td>
         <td class="num price-cell">${fmtPrice(ep.pricing_per_m.input)} / ${crHtml} / ${fmtPrice(ep.pricing_per_m.output)}</td>
         <td class="num">${speedHtml}</td>
-        <td class="num"><span class="tok-val ${idx < 3 && state.mode !== 'speed' ? 'tok-top' : ''}">${fmtB(toks)}</span></td>
+        <td class="num">${tokCellHtml}</td>
         <td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${barColor};"></div></div></td>
       </tr>`;
     }).join('');
@@ -881,6 +900,12 @@ function render() {
 
   // OpenCode config for Top 3
   const top3 = shown.slice(0, 3).map(e => e.slug);
+  const providerRouting = {
+    "order": top3,
+    "only": top3,
+    "allow_fallbacks": false
+  };
+  if (state.zdrOnly) providerRouting.zdr = true;
   const cfg = {
     "$schema": "https://opencode.ai/config.json",
     "providers": {
@@ -888,11 +913,7 @@ function render() {
         "models": {
           "deepseek/deepseek-v4.1-flash-1214": {
             "body": {
-              "provider": {
-                "order": top3,
-                "only": top3,
-                "allow_fallbacks": false
-              }
+              "provider": providerRouting
             }
           }
         }

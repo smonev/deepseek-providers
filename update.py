@@ -31,16 +31,29 @@ def extract_ssr_stats(html: str) -> dict:
             pass
 
     decoder = json.JSONDecoder()
-    stats_by_slug = {}
-    for m in re.finditer(r'"provider_slug":"([^"]+)"', full):
-        slug = m.group(1)
-        window = full[m.start() : m.start() + 5000]
-        sm = re.search(r'"stats":\{', window)
-        if not sm:
-            continue
+    id_to_slug = {}
+    for m in re.finditer(r'"endpoints":\[', full):
         try:
-            st, _ = decoder.raw_decode(window, sm.start() + len('"stats":'))
-            if isinstance(st, dict) and (
+            arr, _ = decoder.raw_decode(full, m.end() - 1)
+            if (
+                isinstance(arr, list)
+                and len(arr) > 20
+                and isinstance(arr[0], dict)
+                and "provider_slug" in arr[0]
+            ):
+                for ep in arr:
+                    if ep.get("id") and ep.get("provider_slug"):
+                        id_to_slug[ep["id"]] = ep["provider_slug"]
+        except Exception:
+            pass
+
+    stats_by_slug = {}
+    for m in re.finditer(r'"stats":\{"endpoint_id":', full):
+        try:
+            st, _ = decoder.raw_decode(full, m.start() + len('"stats":'))
+            eid = st.get("endpoint_id")
+            slug = id_to_slug.get(eid)
+            if slug and (
                 st.get("p50_throughput") is not None or st.get("p50_latency") is not None
             ):
                 stats_by_slug[slug] = {
@@ -73,7 +86,7 @@ def main() -> None:
     zdr_tags = {
         e.get("tag")
         for e in zdr_data
-        if MODEL_ID.split("/")[1] in (e.get("model_id", "") + e.get("name", "")).lower()
+        if e.get("model_id") == MODEL_ID
     }
 
     html = fetch_text(f"https://openrouter.ai/{MODEL_ID}")
@@ -126,7 +139,13 @@ def main() -> None:
             "data", []
         )
         ds_go = next(
-            (m for m in go_models if m.get("id") == "deepseek-v4.1-flash"), None
+            (
+                m
+                for m in go_models
+                if m.get("canonical_id") == MODEL_ID
+                and m.get("id") == "deepseek-v4.1-flash"
+            ),
+            None,
         )
         if ds_go:
             monthly = (ds_go.get("go") or {}).get("monthly_usage") or {}

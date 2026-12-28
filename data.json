@@ -1,7 +1,7 @@
 {
   "model_id": "deepseek/deepseek-v4.1-flash-1214",
   "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-  "updated_at": "2026-12-28T14:02:55Z",
+  "updated_at": "2026-12-28T14:14:44Z",
   "source": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214#providers",
   "default_budget_usd": 100,
   "default_mix": {
@@ -34,9 +34,9 @@
         "cache_write": null,
         "output": 0.1
       },
-      "p50_tps": 100.0,
-      "p50_latency_ms": 1080,
-      "samples": 113657
+      "p50_tps": 92.0,
+      "p50_latency_ms": 1314,
+      "samples": 107243
     },
     {
       "provider": "ModelRun",
@@ -55,9 +55,9 @@
         "cache_write": null,
         "output": 0.22
       },
-      "p50_tps": 78.0,
-      "p50_latency_ms": 1014,
-      "samples": 363820
+      "p50_tps": 74.0,
+      "p50_latency_ms": 1090,
+      "samples": 393443
     },
     {
       "provider": "DekaLLM",
@@ -76,9 +76,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 111.0,
-      "p50_latency_ms": 788,
-      "samples": 16922
+      "p50_tps": 110.0,
+      "p50_latency_ms": 847,
+      "samples": 16008
     },
     {
       "provider": "Wafer",
@@ -97,9 +97,9 @@
         "cache_write": null,
         "output": 0.35
       },
-      "p50_tps": 87.0,
-      "p50_latency_ms": 239,
-      "samples": 43395
+      "p50_tps": 89.0,
+      "p50_latency_ms": 246,
+      "samples": 33950
     },
     {
       "provider": "Fireworks",
@@ -118,9 +118,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 111.0,
-      "p50_latency_ms": 1235,
-      "samples": 122390
+      "p50_tps": 109.0,
+      "p50_latency_ms": 1286,
+      "samples": 116296
     },
     {
       "provider": "Baidu",
@@ -139,9 +139,9 @@
         "cache_write": null,
         "output": 0.18
       },
-      "p50_tps": 124.0,
-      "p50_latency_ms": 1263,
-      "samples": 115808
+      "p50_tps": 125.0,
+      "p50_latency_ms": 1328,
+      "samples": 119811
     },
     {
       "provider": "Morph",
@@ -160,9 +160,9 @@
         "cache_write": null,
         "output": 0.286
       },
-      "p50_tps": 181.0,
-      "p50_latency_ms": 538,
-      "samples": 791381
+      "p50_tps": 151.0,
+      "p50_latency_ms": 911,
+      "samples": 923404
     },
     {
       "provider": "Doubleword",
@@ -181,9 +181,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 142.0,
-      "p50_latency_ms": 618,
-      "samples": 77031
+      "p50_tps": 162.0,
+      "p50_latency_ms": 562,
+      "samples": 72141
     },
     {
       "provider": "Pearl Research",
@@ -202,9 +202,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 141.0,
-      "p50_latency_ms": 831,
-      "samples": 105057
+      "p50_tps": 136.0,
+      "p50_latency_ms": 873,
+      "samples": 104251
     },
     {
       "provider": "Pareto Inference",
@@ -223,9 +223,9 @@
         "cache_write": null,
         "output": 0.2196
       },
-      "p50_tps": 93.0,
-      "p50_latency_ms": 1175,
-      "samples": 73278
+      "p50_tps": 94.0,
+      "p50_latency_ms": 1244,
+      "samples": 79118
     },
     {
       "provider": "Particle AI",
@@ -244,9 +244,9 @@
         "cache_write": null,
         "output": 0.45
       },
-      "p50_tps": 126.0,
-      "p50_latency_ms": 274,
-      "samples": 105084
+      "p50_tps": 145.0,
+      "p50_latency_ms": 249,
+      "samples": 105005
     },
     {
       "provider": "Tenstorrent",
@@ -265,9 +265,9 @@
         "cache_write": null,
         "output": 0.24
       },
-      "p50_tps": 322.0,
-      "p50_latency_ms": 692,
-      "samples": 3329
+      "p50_tps": 271.0,
+      "p50_latency_ms": 675,
+      "samples": 6458
     },
     {
       "provider": "Hyperbolic",
@@ -286,9 +286,9 @@
         "cache_write": null,
         "output": 0.2541
       },
-      "p50_tps": 113.0,
-      "p50_latency_ms": 701,
-      "samples": 27249
+      "p50_tps": 136.5,
+      "p50_latency_ms": 667,
+      "samples": 28634
     },
     {
       "provider": "Wafer",
@@ -307,9 +307,9 @@
         "cache_write": null,
         "output": 0.5
       },
-      "p50_tps": 92.0,
-      "p50_latency_ms": 254,
-      "samples": 6847
+      "p50_tps": 87.0,
+      "p50_latency_ms": 264,
+      "samples": 4223
     },
     {
       "provider": "SiliconFlow",
@@ -328,9 +328,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 111.0,
-      "p50_latency_ms": 1371,
-      "samples": 15725
+      "p50_tps": 106.0,
+      "p50_latency_ms": 1393,
+      "samples": 13930
     },
     {
       "provider": "Together",
@@ -349,9 +349,30 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 227.0,
-      "p50_latency_ms": 332,
-      "samples": 449543
+      "p50_tps": 228.0,
+      "p50_latency_ms": 316,
+      "samples": 412055
+    },
+    {
+      "provider": "StreamLake",
+      "slug": "streamlake/fp8",
+      "quantization": "fp8",
+      "zdr": false,
+      "spot": false,
+      "tier": null,
+      "has_peak_pricing": false,
+      "implicit_caching": true,
+      "uptime_1d": 99.92076069730587,
+      "context_length": 1024000,
+      "pricing_per_m": {
+        "input": 0.075,
+        "cache_read": 0.0015,
+        "cache_write": null,
+        "output": 0.3
+      },
+      "p50_tps": 68.0,
+      "p50_latency_ms": 2761,
+      "samples": 507
     },
     {
       "provider": "Fireworks",
@@ -370,9 +391,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 175.0,
-      "p50_latency_ms": 716,
-      "samples": 43928
+      "p50_tps": 172.0,
+      "p50_latency_ms": 761,
+      "samples": 49905
     },
     {
       "provider": "StepFun",
@@ -391,9 +412,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 204.0,
-      "p50_latency_ms": 591,
-      "samples": 18355
+      "p50_tps": 201.0,
+      "p50_latency_ms": 594,
+      "samples": 21469
     },
     {
       "provider": "Parasail",
@@ -412,9 +433,9 @@
         "cache_write": null,
         "output": 0.3
       },
-      "p50_tps": 157.0,
-      "p50_latency_ms": 511,
-      "samples": 190104
+      "p50_tps": 160.0,
+      "p50_latency_ms": 506,
+      "samples": 181649
     },
     {
       "provider": "Krea",
@@ -433,9 +454,9 @@
         "cache_write": null,
         "output": 0.4
       },
-      "p50_tps": 170.0,
-      "p50_latency_ms": 541,
-      "samples": 50288
+      "p50_tps": 164.0,
+      "p50_latency_ms": 546,
+      "samples": 53381
     },
     {
       "provider": "Fireworks",
@@ -454,9 +475,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": 103.0,
-      "p50_latency_ms": 1186,
-      "samples": 2941
+      "p50_tps": 100.0,
+      "p50_latency_ms": 1149,
+      "samples": 3955
     },
     {
       "provider": "Doubleword",
@@ -475,9 +496,9 @@
         "cache_write": null,
         "output": 0.38
       },
-      "p50_tps": 138.0,
-      "p50_latency_ms": 618,
-      "samples": 31328
+      "p50_tps": 159.0,
+      "p50_latency_ms": 536,
+      "samples": 25516
     },
     {
       "provider": "Nex AGI",
@@ -496,9 +517,9 @@
         "cache_write": null,
         "output": 0.33
       },
-      "p50_tps": 148.0,
-      "p50_latency_ms": 917,
-      "samples": 19868
+      "p50_tps": 151.0,
+      "p50_latency_ms": 906,
+      "samples": 15560
     },
     {
       "provider": "Sail Research",
@@ -517,9 +538,9 @@
         "cache_write": null,
         "output": 0.24
       },
-      "p50_tps": 158.0,
-      "p50_latency_ms": 829,
-      "samples": 127290
+      "p50_tps": 164.5,
+      "p50_latency_ms": 747,
+      "samples": 116243
     },
     {
       "provider": "Sail Research",
@@ -538,9 +559,9 @@
         "cache_write": null,
         "output": 0.24
       },
-      "p50_tps": 160.5,
-      "p50_latency_ms": 950,
-      "samples": 109878
+      "p50_tps": 168.0,
+      "p50_latency_ms": 876,
+      "samples": 99320
     },
     {
       "provider": "Alchemy",
@@ -560,8 +581,8 @@
         "output": 0.36
       },
       "p50_tps": 233.0,
-      "p50_latency_ms": 352,
-      "samples": 76103
+      "p50_latency_ms": 308,
+      "samples": 70360
     },
     {
       "provider": "Anyscale",
@@ -581,8 +602,8 @@
         "output": 0.36
       },
       "p50_tps": 137.0,
-      "p50_latency_ms": 796,
-      "samples": 44830
+      "p50_latency_ms": 764,
+      "samples": 42733
     },
     {
       "provider": "Fireworks",
@@ -601,9 +622,9 @@
         "cache_write": null,
         "output": 0.375
       },
-      "p50_tps": 192.0,
-      "p50_latency_ms": 358,
-      "samples": 77962
+      "p50_tps": 190.0,
+      "p50_latency_ms": 383,
+      "samples": 77810
     },
     {
       "provider": "DeepInfra",
@@ -622,9 +643,9 @@
         "cache_write": null,
         "output": 0.294
       },
-      "p50_tps": 128.0,
-      "p50_latency_ms": 436,
-      "samples": 290203
+      "p50_tps": 141.0,
+      "p50_latency_ms": 461,
+      "samples": 344538
     },
     {
       "provider": "Cohere",
@@ -643,9 +664,9 @@
         "cache_write": null,
         "output": 0.375
       },
-      "p50_tps": 167.0,
-      "p50_latency_ms": 728,
-      "samples": 176728
+      "p50_tps": 164.0,
+      "p50_latency_ms": 598,
+      "samples": 192948
     },
     {
       "provider": "Reka",
@@ -664,9 +685,9 @@
         "cache_write": null,
         "output": 0.4
       },
-      "p50_tps": 167.0,
-      "p50_latency_ms": 302,
-      "samples": 26328
+      "p50_tps": 165.0,
+      "p50_latency_ms": 312,
+      "samples": 27053
     },
     {
       "provider": "Makora",
@@ -685,9 +706,9 @@
         "cache_write": null,
         "output": 0.4
       },
-      "p50_tps": 114.0,
-      "p50_latency_ms": 275,
-      "samples": 16650
+      "p50_tps": 116.0,
+      "p50_latency_ms": 267,
+      "samples": 16268
     },
     {
       "provider": "Relace",
@@ -706,9 +727,9 @@
         "cache_write": null,
         "output": 0.4
       },
-      "p50_tps": 127.0,
-      "p50_latency_ms": 719,
-      "samples": 40535
+      "p50_tps": 121.0,
+      "p50_latency_ms": 758,
+      "samples": 39194
     },
     {
       "provider": "Inceptron",
@@ -727,9 +748,9 @@
         "cache_write": null,
         "output": 0.5
       },
-      "p50_tps": 113.0,
-      "p50_latency_ms": 799,
-      "samples": 3982
+      "p50_tps": 116.0,
+      "p50_latency_ms": 918,
+      "samples": 2671
     },
     {
       "provider": "Featherless",
@@ -748,9 +769,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": 115.0,
-      "p50_latency_ms": 1000,
-      "samples": 1148
+      "p50_tps": 113.5,
+      "p50_latency_ms": 1033,
+      "samples": 897
     },
     {
       "provider": "Perplexity",
@@ -769,9 +790,9 @@
         "cache_write": null,
         "output": 0.42
       },
-      "p50_tps": 217.0,
-      "p50_latency_ms": 208,
-      "samples": 85871
+      "p50_tps": 77.0,
+      "p50_latency_ms": 491,
+      "samples": 143555
     },
     {
       "provider": "Inworld",
@@ -790,9 +811,9 @@
         "cache_write": null,
         "output": 0.42
       },
-      "p50_tps": 142.0,
-      "p50_latency_ms": 467,
-      "samples": 45542
+      "p50_tps": 145.0,
+      "p50_latency_ms": 456,
+      "samples": 46152
     },
     {
       "provider": "Ionstream",
@@ -811,9 +832,9 @@
         "cache_write": null,
         "output": 0.1
       },
-      "p50_tps": 149.0,
-      "p50_latency_ms": 367,
-      "samples": 256264
+      "p50_tps": 133.0,
+      "p50_latency_ms": 385,
+      "samples": 269749
     },
     {
       "provider": "Venice",
@@ -832,30 +853,9 @@
         "cache_write": null,
         "output": 0.45
       },
-      "p50_tps": 117.0,
-      "p50_latency_ms": 683,
-      "samples": 3136
-    },
-    {
-      "provider": "StreamLake",
-      "slug": "streamlake/fp8",
-      "quantization": "fp8",
-      "zdr": false,
-      "spot": false,
-      "tier": null,
-      "has_peak_pricing": false,
-      "implicit_caching": true,
-      "uptime_1d": 99.92019154030328,
-      "context_length": 1024000,
-      "pricing_per_m": {
-        "input": 0.12,
-        "cache_read": 0.0024,
-        "cache_write": null,
-        "output": 0.48
-      },
-      "p50_tps": 67.0,
-      "p50_latency_ms": 2823,
-      "samples": 418
+      "p50_tps": 120.0,
+      "p50_latency_ms": 740,
+      "samples": 2912
     },
     {
       "provider": "River",
@@ -874,9 +874,9 @@
         "cache_write": null,
         "output": 0.48
       },
-      "p50_tps": 133.0,
-      "p50_latency_ms": 790,
-      "samples": 12978
+      "p50_tps": 135.0,
+      "p50_latency_ms": 755,
+      "samples": 13738
     },
     {
       "provider": "PrimeIntellect",
@@ -895,9 +895,9 @@
         "cache_write": null,
         "output": 0.48
       },
-      "p50_tps": 148.5,
-      "p50_latency_ms": 812,
-      "samples": 20007
+      "p50_tps": 161.0,
+      "p50_latency_ms": 785,
+      "samples": 18948
     },
     {
       "provider": "Cloudflare",
@@ -916,9 +916,9 @@
         "cache_write": null,
         "output": 0.2
       },
-      "p50_tps": 92.0,
-      "p50_latency_ms": 1209,
-      "samples": 161266
+      "p50_tps": 94.0,
+      "p50_latency_ms": 1167,
+      "samples": 182116
     },
     {
       "provider": "Modal",
@@ -937,9 +937,9 @@
         "cache_write": null,
         "output": 0.5
       },
-      "p50_tps": 126.0,
-      "p50_latency_ms": 494,
-      "samples": 14623
+      "p50_tps": 110.0,
+      "p50_latency_ms": 553,
+      "samples": 18614
     },
     {
       "provider": "InferenceNet",
@@ -958,9 +958,9 @@
         "cache_write": null,
         "output": 0.22
       },
-      "p50_tps": 145.0,
-      "p50_latency_ms": 1065,
-      "samples": 63866
+      "p50_tps": 147.0,
+      "p50_latency_ms": 1117,
+      "samples": 64766
     },
     {
       "provider": "InferenceNet",
@@ -979,9 +979,9 @@
         "cache_write": null,
         "output": 0.22
       },
-      "p50_tps": 143.0,
-      "p50_latency_ms": 1027,
-      "samples": 53109
+      "p50_tps": 145.0,
+      "p50_latency_ms": 1048,
+      "samples": 43340
     },
     {
       "provider": "DigitalOcean",
@@ -1000,9 +1000,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": 122.0,
-      "p50_latency_ms": 966,
-      "samples": 8434
+      "p50_tps": 155.0,
+      "p50_latency_ms": 891,
+      "samples": 6146
     },
     {
       "provider": "CoreWeave",
@@ -1021,9 +1021,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": 217.0,
-      "p50_latency_ms": 583,
-      "samples": 105340
+      "p50_tps": 216.0,
+      "p50_latency_ms": 601,
+      "samples": 109872
     },
     {
       "provider": "Fireworks",
@@ -1042,9 +1042,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": 180.5,
-      "p50_latency_ms": 726,
-      "samples": 14858
+      "p50_tps": 176.0,
+      "p50_latency_ms": 718,
+      "samples": 17609
     },
     {
       "provider": "DeepSeek",
@@ -1063,9 +1063,9 @@
         "cache_write": null,
         "output": 0.6
       },
-      "p50_tps": null,
-      "p50_latency_ms": null,
-      "samples": null
+      "p50_tps": 170.0,
+      "p50_latency_ms": 928,
+      "samples": 606335
     },
     {
       "provider": "Alibaba",
@@ -1084,9 +1084,9 @@
         "cache_write": null,
         "output": 0.66
       },
-      "p50_tps": null,
-      "p50_latency_ms": null,
-      "samples": null
+      "p50_tps": 128.0,
+      "p50_latency_ms": 872,
+      "samples": 1883
     },
     {
       "provider": "Doubleword",
@@ -1105,9 +1105,9 @@
         "cache_write": null,
         "output": 0.72
       },
-      "p50_tps": 190.0,
-      "p50_latency_ms": 612,
-      "samples": 5811
+      "p50_tps": 192.0,
+      "p50_latency_ms": 580,
+      "samples": 4599
     },
     {
       "provider": "Fireworks",
@@ -1126,9 +1126,9 @@
         "cache_write": null,
         "output": 0.75
       },
-      "p50_tps": 184.0,
-      "p50_latency_ms": 440,
-      "samples": 3732
+      "p50_tps": 181.0,
+      "p50_latency_ms": 460,
+      "samples": 6163
     },
     {
       "provider": "Friendli",
@@ -1147,9 +1147,9 @@
         "cache_write": null,
         "output": 0.8
       },
-      "p50_tps": 250.0,
-      "p50_latency_ms": 471,
-      "samples": 14554
+      "p50_tps": 259.0,
+      "p50_latency_ms": 546,
+      "samples": 9245
     },
     {
       "provider": "Confidential AI",
@@ -1169,8 +1169,8 @@
         "output": 1.1
       },
       "p50_tps": 47.0,
-      "p50_latency_ms": 1665,
-      "samples": 127
+      "p50_latency_ms": 1669,
+      "samples": 129
     },
     {
       "provider": "Crusoe",
@@ -1189,9 +1189,9 @@
         "cache_write": null,
         "output": 0.876
       },
-      "p50_tps": 271.0,
-      "p50_latency_ms": 430,
-      "samples": 29644
+      "p50_tps": 248.0,
+      "p50_latency_ms": 481,
+      "samples": 27572
     },
     {
       "provider": "Together",
@@ -1210,9 +1210,9 @@
         "cache_write": null,
         "output": 0.96
       },
-      "p50_tps": 266.0,
-      "p50_latency_ms": 426,
-      "samples": 2194
+      "p50_tps": 241.0,
+      "p50_latency_ms": 504,
+      "samples": 2269
     },
     {
       "provider": "Modal",
@@ -1231,9 +1231,9 @@
         "cache_write": null,
         "output": 1.0
       },
-      "p50_tps": 377.0,
-      "p50_latency_ms": 280,
-      "samples": 20480
+      "p50_tps": 293.0,
+      "p50_latency_ms": 236,
+      "samples": 38657
     },
     {
       "provider": "Together",
@@ -1252,9 +1252,9 @@
         "cache_write": null,
         "output": 1.2
       },
-      "p50_tps": 231.0,
-      "p50_latency_ms": 348,
-      "samples": 3993
+      "p50_tps": 225.5,
+      "p50_latency_ms": 329,
+      "samples": 4051
     },
     {
       "provider": "BaseTen",
@@ -1273,9 +1273,9 @@
         "cache_write": null,
         "output": 1.3
       },
-      "p50_tps": 197.0,
-      "p50_latency_ms": 648,
-      "samples": 720
+      "p50_tps": 185.0,
+      "p50_latency_ms": 628,
+      "samples": 836
     },
     {
       "provider": "BaseTen",
@@ -1286,7 +1286,7 @@
       "tier": null,
       "has_peak_pricing": false,
       "implicit_caching": true,
-      "uptime_1d": 99.88545246277205,
+      "uptime_1d": 99.88649262202043,
       "context_length": 1048576,
       "pricing_per_m": {
         "input": 0.325,
@@ -1294,9 +1294,9 @@
         "cache_write": null,
         "output": 1.3
       },
-      "p50_tps": 218.0,
-      "p50_latency_ms": 769,
-      "samples": 626
+      "p50_tps": 191.0,
+      "p50_latency_ms": 790,
+      "samples": 713
     },
     {
       "provider": "Fireworks",
@@ -1315,9 +1315,9 @@
         "cache_write": null,
         "output": 1.5
       },
-      "p50_tps": 459.5,
-      "p50_latency_ms": 389,
-      "samples": 13038
+      "p50_tps": 493.5,
+      "p50_latency_ms": 368,
+      "samples": 11584
     },
     {
       "provider": "Morph",
@@ -1336,9 +1336,9 @@
         "cache_write": null,
         "output": 2.365
       },
-      "p50_tps": 447.0,
-      "p50_latency_ms": 188,
-      "samples": 26733
+      "p50_tps": 457.0,
+      "p50_latency_ms": 194,
+      "samples": 27595
     },
     {
       "provider": "InferenceNet",
@@ -1357,9 +1357,9 @@
         "cache_write": null,
         "output": 2.315
       },
-      "p50_tps": 378.0,
-      "p50_latency_ms": 344,
-      "samples": 8176
+      "p50_tps": 358.0,
+      "p50_latency_ms": 390,
+      "samples": 7701
     },
     {
       "provider": "InferenceNet",
@@ -1378,9 +1378,9 @@
         "cache_write": null,
         "output": 2.315
       },
-      "p50_tps": 351.0,
-      "p50_latency_ms": 347,
-      "samples": 4842
+      "p50_tps": 354.0,
+      "p50_latency_ms": 375,
+      "samples": 4933
     },
     {
       "provider": "BaseTen",
@@ -1399,9 +1399,9 @@
         "cache_write": null,
         "output": 2.6
       },
-      "p50_tps": 300.5,
-      "p50_latency_ms": 395,
-      "samples": 725
+      "p50_tps": 276.0,
+      "p50_latency_ms": 813,
+      "samples": 609
     },
     {
       "provider": "Chutes",
@@ -1420,9 +1420,9 @@
         "cache_write": null,
         "output": 3.35
       },
-      "p50_tps": 96.5,
-      "p50_latency_ms": 1828,
-      "samples": 164
+      "p50_tps": 92.0,
+      "p50_latency_ms": 2266,
+      "samples": 182
     },
     {
       "provider": "Doubleword",
@@ -1441,9 +1441,9 @@
         "cache_write": null,
         "output": 2.8
       },
-      "p50_tps": 312.0,
-      "p50_latency_ms": 549,
-      "samples": 2252
+      "p50_tps": 399.0,
+      "p50_latency_ms": 506,
+      "samples": 1228
     },
     {
       "provider": "Doubleword",
@@ -1462,9 +1462,9 @@
         "cache_write": null,
         "output": 2.8
       },
-      "p50_tps": 243.5,
-      "p50_latency_ms": 674,
-      "samples": 326
+      "p50_tps": 287.0,
+      "p50_latency_ms": 575,
+      "samples": 148
     },
     {
       "provider": "Particle AI",
@@ -1483,9 +1483,9 @@
         "cache_write": null,
         "output": 2.8
       },
-      "p50_tps": 388.0,
-      "p50_latency_ms": 302,
-      "samples": 16879
+      "p50_tps": 429.0,
+      "p50_latency_ms": 287,
+      "samples": 11032
     },
     {
       "provider": "Inferact vLLM",
@@ -1504,9 +1504,9 @@
         "cache_write": null,
         "output": 3.65
       },
-      "p50_tps": 647.0,
-      "p50_latency_ms": 285,
-      "samples": 4419
+      "p50_tps": 661.0,
+      "p50_latency_ms": 280,
+      "samples": 4070
     }
   ],
   "subscriptions": [
@@ -1516,12 +1516,12 @@
       "url": "https://vercel.com/docs/ai-gateway/token-pass",
       "price_usd": 5,
       "allowance_usd": 50,
-      "precision": "mxfp4",
+      "precision": "unknown",
       "zdr": "default",
       "zdr_label": "Default ZDR",
       "peak_surge": false,
       "rolling_caps": "20% per 5h \u00b7 no 2x peak",
-      "note": "US Wafer \u00b7 flat off-peak 24/7"
+      "note": "US Wafer (precision unspecified) \u00b7 use Token Pass-scoped key for strict ZDR"
     },
     {
       "name": "Vercel Token Pass Plus",
@@ -1529,29 +1529,30 @@
       "url": "https://vercel.com/docs/ai-gateway/token-pass",
       "price_usd": 20,
       "allowance_usd": 100,
-      "precision": "mxfp4",
+      "precision": "unknown",
       "zdr": "default",
       "zdr_label": "Default ZDR",
       "peak_surge": false,
       "rolling_caps": "No 5h cap \u00b7 no 2x peak",
-      "note": "US Wafer \u00b7 flat off-peak 24/7"
+      "note": "US Wafer (precision unspecified) \u00b7 use Token Pass-scoped key for strict ZDR"
     },
     {
       "name": "Command Code GOAT",
       "provider": "Command Code",
       "url": "https://commandcode.ai/pricing",
       "price_usd": 10,
+      "price_note": "+ fee",
       "allowance_usd": 100,
       "precision": "unknown",
       "zdr": "opt-in",
       "zdr_label": "Opt-in ZDR",
-      "peak_surge": false,
-      "rolling_caps": "$100 model cap \u00b7 external API",
-      "note": "Smaller proxy \u00b7 opt-in ZDR"
+      "peak_surge": true,
+      "rolling_caps": "$20 / 5h \u00b7 $50 / 7d \u00b7 2x peak",
+      "note": "Some ZDR routes draw from $20 base allowance, not boosted $100"
     },
     {
       "name": "OpenCode Go",
-      "provider": "OpenCode (DeepSeek direct)",
+      "provider": "OpenCode",
       "url": "https://opencode.ai/docs/go",
       "opencode_go_tier": "go",
       "price_usd": 10,
@@ -1560,12 +1561,12 @@
       "zdr": "caveat",
       "zdr_label": "ZDR* (monthly)",
       "peak_surge": true,
-      "rolling_caps": "20% / 5h \u00b7 50% / 7d \u00b7 2x peak",
-      "note": "Requires Global/China region \u00b7 monthly ZDR renewal"
+      "rolling_caps": "$20 / 5h \u00b7 $50 / wk (Mon UTC) \u00b7 2x peak",
+      "note": "Requires Global region \u00b7 monthly ZDR renewal"
     },
     {
       "name": "OpenCode Go Plus",
-      "provider": "OpenCode (DeepSeek direct)",
+      "provider": "OpenCode",
       "url": "https://opencode.ai/docs/go",
       "opencode_go_tier": "go-plus",
       "price_usd": 40,
@@ -1574,21 +1575,21 @@
       "zdr": "caveat",
       "zdr_label": "ZDR* (monthly)",
       "peak_surge": true,
-      "rolling_caps": "20% / 5h \u00b7 50% / 7d \u00b7 2x peak",
-      "note": "Requires Global/China region \u00b7 monthly ZDR renewal"
+      "rolling_caps": "$40 / 5h \u00b7 $100 / wk (Mon UTC) \u00b7 2x peak",
+      "note": "Requires Global region \u00b7 monthly ZDR renewal"
     },
     {
       "name": "OpenKodo Lite",
       "provider": "OpenKodo",
       "url": "https://openkodo.ai/pricing",
-      "price_usd": 4.99,
+      "price_usd": 4.9,
       "allowance_usd": 40,
       "precision": "unknown",
       "zdr": "claimed",
-      "zdr_label": "Claims ZDR",
-      "peak_surge": false,
-      "rolling_caps": "10% / 5h \u00b7 25% / 7d \u00b7 3 conc.",
-      "note": "Smaller proxy \u00b7 tight rolling caps"
+      "zdr_label": "0-day ZDR",
+      "peak_surge": true,
+      "rolling_caps": "$4 / 5h \u00b7 $10 / 7d \u00b7 3 conc. \u00b7 2x peak",
+      "note": "Documented 0-day retention \u00b7 tight rolling caps"
     },
     {
       "name": "OpenKodo Pro",
@@ -1598,36 +1599,36 @@
       "allowance_usd": 200,
       "precision": "unknown",
       "zdr": "claimed",
-      "zdr_label": "Claims ZDR",
-      "peak_surge": false,
-      "rolling_caps": "10% / 5h \u00b7 25% / 7d \u00b7 12 conc.",
-      "note": "Smaller proxy \u00b7 tight rolling caps"
+      "zdr_label": "0-day ZDR",
+      "peak_surge": true,
+      "rolling_caps": "$20 / 5h \u00b7 $50 / 7d \u00b7 12 conc. \u00b7 2x peak",
+      "note": "Documented 0-day retention \u00b7 tight rolling caps"
     },
     {
       "name": "OpenDesign Go",
       "provider": "OpenDesign",
       "url": "https://open-design.ai/pricing",
       "price_usd": 10,
-      "allowance_usd": 220,
+      "allowance_usd": 140,
       "precision": "unknown",
       "zdr": "unclear",
       "zdr_label": "ZDR unclear",
       "peak_surge": false,
-      "rolling_caps": "5h + weekly caps \u00b7 promo rate",
-      "note": "Upstream ZDR/host not specified"
+      "rolling_caps": "$18 / 5h \u00b7 $55 / 7d (shared)",
+      "note": "1214 allowance (Eco is $220) \u00b7 upstream ZDR unverified"
     },
     {
       "name": "OpenDesign Go Plus",
       "provider": "OpenDesign",
       "url": "https://open-design.ai/pricing",
       "price_usd": 20,
-      "allowance_usd": 290,
+      "allowance_usd": 190,
       "precision": "unknown",
       "zdr": "unclear",
       "zdr_label": "ZDR unclear",
       "peak_surge": false,
-      "rolling_caps": "5h + weekly caps \u00b7 promo rate",
-      "note": "Upstream ZDR/host not specified"
+      "rolling_caps": "No 5h cap \u00b7 $74 / 7d (+$20 overflow)",
+      "note": "1214 allowance (Eco is $290) \u00b7 upstream ZDR unverified"
     }
   ]
 }
